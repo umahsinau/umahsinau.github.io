@@ -4,13 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Umah Sinau</title>
+  <meta name="theme-color" content="#0d6efd">
+  <title>LMS SMALA — Umah Sinau</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <style>
-    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }
-    iframe { width:100%; height:100dvh; border:none; display:block; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f4f7fb;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f4f7fb;
+      color: #0d6efd;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #cfe2ff;
+      border-top-color: #0d6efd;
+      border-radius: 50%;
+      animation: putar 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes putar {
+      to { transform: rotate(360deg); }
+    }
+    iframe {
+      width: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbxC7y4l3lt7bjTO5Q0gz08PuX7cVebyP3huz66R2c5N05ZtZAYQNhUn1CgWq5zT11mzRw/exec" allowfullscreen></iframe>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div style="font-size: 14px; font-weight: 600;">Memuat LMS SMALA...</div>
+  </div>
+
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbydvoKnFKmu8Wo_q9C2htajrtk1qrOVyi_SUnD0P1dFC06p5Q4xjD3J1L6_ZwgUJzsy/exec"
+    allowfullscreen
+    onload="const l = document.getElementById('loader'); l.style.opacity='0'; setTimeout(() => l.style.display='none', 300);">
+  </iframe>
 </body>
 </html>
